@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14081f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pixel Dash">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Pixel Dash</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #1a1226;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+  }
+  #wrap { position: relative; }
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #000;
+    touch-action: none;
+  }
+  #hint {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: -28px;
+    text-align: center;
+    color: #6b5a8a;
+    font-size: 13px;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  /* portrait touch devices get a rotate card (game plays sideways) */
+  #rotate {
+    position: fixed;
+    inset: 0;
+    background: #14081f;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #ffd24a;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-align: center;
+    user-select: none;
+  }
+  #rotate .phone {
+    width: 30px;
+    height: 52px;
+    border: 3px solid #ffd24a;
+    border-radius: 6px;
+    animation: rotcue 1.8s ease-in-out infinite alternate;
+  }
+  #rotate .sub {
+    color: #8fd8e8;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  @keyframes rotcue {
+    0%, 30% { transform: rotate(0deg); }
+    70%, 100% { transform: rotate(90deg); }
+  }
+  @media (orientation: portrait) and (pointer: coarse) {
+    #rotate { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div id="rotate">
+  <div class="phone"></div>
+  <div>ROTATE YOUR DEVICE</div>
+  <div class="sub">PIXEL DASH PLAYS SIDEWAYS</div>
+</div>
+<div id="wrap">
+  <canvas id="game" width="480" height="270"></canvas>
+  <div id="hint">ARROWS / WASD move &nbsp;·&nbsp; SPACE jump &nbsp;·&nbsp; SHIFT dash &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M mute</div>
+</div>
+<script src="core.js"></script>
+<script src="audio.js"></script>
+<script src="sprites.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:')
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
